@@ -7,7 +7,6 @@ const bodyParser = require("body-parser");
 const path = require("path");
 const admin = require("firebase-admin");
 const webpush = require("web-push");
-const serviceAccount = require("./key/tutor-82f52-firebase-adminsdk-m1u2l-f5bf4c4f0e.json");
 const cron = require("node-cron");
 const apiRouter = require("./routes/routes.js");
 const config = require("./config/index.js");
@@ -81,7 +80,7 @@ process.on("unhandledRejection", err => {
 //@Starting Server
 app.listen(PORT, err => {
   if (err) console.log(chalk.bold.red(`${err.message}`), err);
-  admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+  admin.initializeApp({ credential: admin.credential.cert(JSON.parse(config.FIREBASE_SERVICE_ACCOUNT)) });
   console.log(chalk.bold.green("✓"), `Listening on port ${PORT}`);
 });
 // @Connecting to Database

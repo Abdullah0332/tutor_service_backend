@@ -6,9 +6,7 @@ const sendgridTransport = require("nodemailer-sendgrid-transport");
 const transporter = nodemailer.createTransport(
   sendgridTransport({
     auth: {
-      api_key:
-        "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"
-      // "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",
+      api_key: config.SENDGRID_API_KEY
     }
   })
 );
